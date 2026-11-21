@@ -1,454 +1,424 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-<meta name="description" content="TRAPS: Treatment-Assignment Prediction via Pathway-informed Stratification. A harmonized TCGA benchmark of BINN, GraphPath, and PATH over Reactome/ssGSEA pathway activity for multi-task treatment-assignment and short-term survival prediction across 2,622 patients and five solid-tumour cohorts.">
-<meta property="og:title" content="TRAPS: Treatment-Assignment Prediction via Pathway-informed Stratification"/>
-<meta property="og:description" content="Once three pathway-informed architectures are evaluated on identical folds with matched uncertainty quantification, most inter-model differences fall inside their 95% confidence intervals."/>
-<meta property="og:image" content="static/images/overview.png" />
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta name="twitter:title" content="TRAPS: Treatment-Assignment Prediction via Pathway-informed Stratification">
-<meta name="twitter:description" content="A harmonized benchmark for pathway-guided prediction of treatment assignment and short-term survival across five TCGA cohorts.">
-<meta name="twitter:image" content="static/images/overview.png">
-<meta name="twitter:card" content="summary_large_image">
-
-<!-- TODO: once this page is deployed, add <link rel="canonical">, og:url, and
-     citation_pdf_url / citation_abstract_html_url with the live absolute URLs. -->
-
-<!-- Google Scholar / citation metadata -->
-<meta name="citation_title" content="TRAPS: Treatment-Assignment Prediction via Pathway-informed Stratification">
-<meta name="citation_author" content="Banik, Sujoy">
-<meta name="citation_author" content="Chakraborty, Sayantan">
-<meta name="citation_author" content="Das Toma, Boishakhi">
-<meta name="citation_author" content="Ghafoor, Zainab">
-<meta name="citation_author" content="Bhattacharjee, Ushashi">
-<meta name="citation_author" content="Howlader, Koushik">
-<meta name="citation_author" content="Roy, Tirtho">
-<meta name="citation_publication_date" content="2026/06/05">
-<meta name="citation_arxiv_id" content="2606.09898">
-<meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2606.09898">
-<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.09898">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
   <title>TRAPS: Treatment-Assignment Prediction via Pathway-informed Stratification</title>
-  <link rel="icon" type="image/x-icon" href="static/images/overview.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
-
+  <meta name="description" content="TRAPS benchmarks three pathway-informed models (BINN, GraphPath, PATH) on 2,622 TCGA patients across five cancers and three clinical heads. Under one protocol most differences fall within their confidence intervals. ICCA 2026 (ACM) and the NeurIPS 2026 WiML affinity event.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TRAPS: Treatment-Assignment Prediction via Pathway-informed Stratification">
+  <meta property="og:description" content="Three pathway-informed models, five TCGA cohorts, one protocol: most differences do not survive repeated evaluation. ICCA 2026 · NeurIPS 2026 WiML.">
+  <meta property="og:url" content="https://traps-oncology.github.io/">
+  <meta property="og:image" content="https://traps-oncology.github.io/static/images/overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://traps-oncology.github.io/">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/page.css">
+  <link rel="stylesheet" href="static/css/extras.css">
+  <style>
+    :root {
+      --navy: #0b2545; --blue: #0072B2; --accent: #009E73;
+      --grad: linear-gradient(100deg, #0b3d91 0%, #0072B2 35%, #009E73 68%, #E69F00 100%);
+      --stripe: linear-gradient(90deg, #0072B2 0 33.3%, #E69F00 33.3% 66.6%, #009E73 66.6% 100%);
+      --tint: #f0f6fb;
+    }
+    .vb-hero { background: radial-gradient(820px 360px at 8% -10%, rgba(0,114,178,.20), transparent 70%), radial-gradient(760px 340px at 96% 0%, rgba(0,158,115,.20), transparent 70%), radial-gradient(620px 300px at 55% 115%, rgba(230,159,0,.18), transparent 70%), #fff; }
+    .pill.wiml { background: linear-gradient(100deg, #6b3fa0, #c2408d); color: #fff; border: 0; font-weight: 700; }
+    .pill.wiml:hover { color: #fff; filter: brightness(1.1); }
+    .presenter { display: inline-flex; align-items: center; gap: .55rem; margin-top: .55rem; background: #fff; border: 1px solid #e4d8f3; border-radius: 999px; padding: .25rem .9rem .25rem .3rem; font-size: .88rem; color: #4b2a7b; }
+    .presenter img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .cohort-bars { display: grid; gap: .55rem; max-width: 900px; margin: 0 auto; }
+    .cb { display: grid; grid-template-columns: 110px 64px 1fr; gap: .7rem; align-items: center; font-size: .86rem; }
+    .cb .nm { font-family: 'Google Sans', sans-serif; font-weight: 700; color: var(--navy); }
+    .cb .n { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+    .cb .hs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+    .cb .hb { height: 22px; background: #edf2f8; border-radius: 6px; position: relative; overflow: hidden; cursor: pointer; }
+    .cb .hb span { position: absolute; inset: 0 auto 0 0; border-radius: 6px; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+    .cb .hb em { position: relative; z-index: 1; font-style: normal; font-size: .74rem; font-weight: 700; padding-left: .4rem; line-height: 22px; color: #13202e; }
+    .cb.head { font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    .cb.head .hs div { text-align: center; }
+    @media (max-width: 600px) { .cb { grid-template-columns: 74px 40px 1fr; } }
+    .split-note, .demo-note { text-align: center; }
+    .deck { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: .8rem; box-shadow: 0 14px 34px rgba(20,48,77,.10); }
+    .deck-stage { position: relative; border-radius: 10px; overflow: hidden; background: #0d1b33; aspect-ratio: 16/9; }
+    .deck-stage img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity .25s; }
+    .deck-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(13,27,51,.55); color: #fff; cursor: pointer; font-size: 1rem; transition: background .2s; }
+    .deck-nav:hover { background: rgba(13,27,51,.85); }
+    .deck-nav.prev { left: 10px; } .deck-nav.next { right: 10px; }
+    .deck-bar { display: flex; align-items: center; gap: .8rem; margin: .7rem .2rem .2rem; flex-wrap: wrap; }
+    .deck-count { font-family: 'Google Sans', sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .deck-count b { color: var(--navy); }
+    .deck-prog { flex: 1; min-width: 120px; height: 6px; background: #edf2f8; border-radius: 999px; overflow: hidden; }
+    .deck-prog span { display: block; height: 100%; background: var(--grad); transition: width .3s; }
+    .deck-thumbs { display: flex; gap: .45rem; overflow-x: auto; padding: .5rem .1rem .2rem; scrollbar-width: thin; }
+    .deck-thumbs img { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s; flex: none; }
+    .deck-thumbs img:hover { opacity: .9; } .deck-thumbs img.on { opacity: 1; border-color: var(--blue); }
+    .deck-stage:fullscreen { border-radius: 0; }
+    .poster-card { max-width: 1040px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: .8rem; box-shadow: 0 14px 34px rgba(20,48,77,.10); }
+    .poster-card img { width: 100%; display: block; border-radius: 8px; cursor: zoom-in; }
+    .poster-bar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; margin: .7rem .2rem .1rem; font-size: .86rem; color: var(--muted); }
+    .road { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; max-width: 1040px; margin: 0 auto; }
+    .stop { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 0; box-shadow: 0 8px 22px rgba(20,48,77,.07); transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+    .stop:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(20,48,77,.12); }
+    .stop .ph { aspect-ratio: 4/3.4; overflow: hidden; background: #eef3f9; }
+    .stop .ph > img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; cursor: zoom-in; transition: transform .4s; }
+    .stop:hover .ph > img { transform: scale(1.03); }
+    .stop .cert-ph > img { object-fit: contain; padding: .6rem; background: #fffaf0; }
+    .stop .poster-ph { position: relative; background: #fff; }
+    .stop .poster-ph > img { object-fit: contain; padding: .5rem; object-position: center; }
+    .stop .poster-ph .who { position: absolute; left: .6rem; bottom: .6rem; display: inline-flex; align-items: center; gap: .45rem; background: rgba(255,255,255,.95); border: 1px solid #e4d8f3; border-radius: 999px; padding: .2rem .7rem .2rem .25rem; font-family: 'Google Sans', sans-serif; font-weight: 700; color: #4b2a7b; font-size: .84rem; box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+    .stop .poster-ph .who img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .stop .nips-ph { display: grid; place-items: center; align-content: center; gap: 1rem; background: radial-gradient(400px 200px at 50% 0%, #efe8fa, #fff); }
+    .stop .nips-ph > img { width: 60%; height: auto; cursor: default; }
+    .stop .nips-ph .who { display: inline-flex; align-items: center; gap: .5rem; background: #fff; border: 1px solid #e4d8f3; border-radius: 999px; padding: .25rem .8rem .25rem .3rem; font-family: 'Google Sans', sans-serif; font-weight: 700; color: #4b2a7b; font-size: .9rem; }
+    .stop .nips-ph .who img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    .stop figcaption { padding: .8rem 1rem 1rem; font-size: .9rem; line-height: 1.55; color: #3b4756; }
+    .stop figcaption b { display: block; font-family: 'Google Sans', sans-serif; color: var(--navy); font-size: 1.02rem; margin-bottom: .2rem; }
+    .stop .when { display: block; font-size: .76rem; color: var(--blue); font-weight: 700; letter-spacing: .3px; margin-bottom: .25rem; }
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    .cert { max-width: 920px; margin: 1.4rem auto 0; display: grid; grid-template-columns: minmax(0, 1.1fr) 1fr; gap: 1.2rem; align-items: center; background: linear-gradient(135deg, #fffaf0, #f4f8fd); border: 1px solid #ecdcb8; border-radius: 16px; padding: 1rem; }
+    .cert img { width: 100%; border-radius: 8px; box-shadow: 0 10px 24px rgba(20,48,77,.16); cursor: zoom-in; }
+    .cert .k { font-family: 'Google Sans', sans-serif; font-size: .74rem; letter-spacing: 1.4px; text-transform: uppercase; color: #8a5300; font-weight: 700; }
+    .cert h3 { font-family: 'Google Sans', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--navy); margin: .2rem 0 .4rem; }
+    .cert p { font-size: .92rem; color: #3b4756; line-height: 1.55; margin-bottom: .7rem; }
+    @media (max-width: 700px) { .cert { grid-template-columns: 1fr; } }
+
+  </style>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
 </head>
 <body>
 
+<nav class="vb-nav" aria-label="Sections">
+  <div class="inner">
+    <a class="brand" href="#top">TRAPS</a>
+    <div class="links">
+      <a href="#venues">NeurIPS &amp; ICCA</a>
+      <a href="#poster">Poster</a>
+      <a href="#slides">Slides</a>
+      <a href="#road">On the road</a>
+      <a href="#tldr">TL;DR</a>
+      <a href="#overview">Benchmark</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#cohorts">Cohorts</a>
+      <a href="#results">Results</a>
+      <a href="#heatmap">Heatmap</a>
+      <a href="#splits">Single splits</a>
+      <a href="#biology">Biology</a>
+      <a href="#limits">Limitations</a>
+      <a href="#BibTeX">BibTeX</a>
+      <a href="#team">Team</a>
+    </div>
+  </div>
+</nav>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">TRAPS: Treatment-Assignment Prediction via Pathway-informed Stratification</h1>
-            <div class="is-size-5 publication-authors">
-              <div class="author-list">
-                <span class="author-block">
-                  <a href="https://scholar.google.com/citations?user=fK3ZuCcAAAAJ&amp;hl=en" target="_blank"><b>Sujoy Banik</b></a><sup style="color:#1f77b4;">1,&#42;</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://sayantan1416.github.io/" target="_blank">Sayantan Chakraborty</a><sup>2</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/boishakhi-das-toma-a53368429" target="_blank">Boishakhi Das Toma</a><sup>3</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/zainab-ghafoor-8aa984333/" target="_blank">Zainab Ghafoor</a><sup>4</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank">Ushashi Bhattacharjee</a><sup>5</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://www.cs.iastate.edu/people/koushik-howlader" target="_blank">Koushik Howlader</a><sup>5</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank"><b>Tirtho Roy</b></a><sup style="color:#1f77b4;">5,&dagger;</sup>
-                </span>
-              </div>
+<!-- Hero -->
+<section class="hero vb-hero" id="top">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <div class="badge-row">
+        <a class="pill nips" href="https://neurips.cc/virtual/2026/157959" target="_blank" rel="noopener"><i class="fas fa-award"></i> NeurIPS 2026</a>
+        <a class="pill wiml" href="https://neurips.cc/virtual/2026/affinity-event/137776" target="_blank" rel="noopener">WiML Affinity Event</a>
+        <a class="pill" href="https://icca.aiub.edu/" target="_blank" rel="noopener">ICCA 2026 &middot; ACM</a>
+        <span class="pill acc">Accepted</span>
+      </div>
+      <h1 class="title is-1 publication-title"><span class="grad-text">TRAPS</span>: Treatment-Assignment Prediction via Pathway-informed Stratification</h1>
+      <p class="tagline">Three pathway-informed models, five TCGA cancers, one protocol. Most of the differences reported in isolation do not survive repeated evaluation.</p>
 
-              <div class="is-size-5 publication-authors">
-                <p><sup>1</sup> Rajshahi University of Engineering &amp; Technology, Bangladesh</p>
-                <p><sup>2</sup> University of Dhaka, Bangladesh</p>
-                <p><sup>3</sup> American International University-Bangladesh, Bangladesh</p>
-                <p><sup>4</sup> Sonoma State University, USA</p>
-                <p><sup>5</sup> Iowa State University, USA</p>
-                <p class="eql-cntrb"><i><sup style="color:#1f77b4;">&#42;</sup>First author</i></p>
-                <p><i><sup style="color:#1f77b4;">&dagger;</sup>Corresponding author: <a href="mailto:tirtho@iastate.edu">tirtho@iastate.edu</a></i></p>
-                <p class="venue-accepted"><span class="tag-accepted">Accepted</span> <a href="https://icca.aiub.edu/" target="_blank">4th International Conference on Computing Advancements (ICCA) 2026</a> &mdash; ACM Proceedings</p>
-              </div>
+      <div class="publication-authors">
+        <div class="author-list">
+          <span class="author-block"><a href="https://scholar.google.com/citations?user=fK3ZuCcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Sujoy Banik</a><sup>1,*</sup></span>
+          <span class="author-block"><a href="https://sayantan1416.github.io/" target="_blank" rel="noopener">Sayantan Chakraborty</a><sup>2</sup></span>
+          <span class="author-block"><a href="https://www.linkedin.com/in/boishakhi-das-toma-a53368429" target="_blank" rel="noopener">Boishakhi Das Toma</a><sup>3</sup></span>
+          <span class="author-block"><a href="https://www.linkedin.com/in/zainab-ghafoor-8aa984333/" target="_blank" rel="noopener">Zainab Ghafoor</a><sup>4</sup></span>
+          <span class="author-block"><a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" rel="noopener">Ushashi Bhattacharjee</a><sup>5</sup></span>
+          <span class="author-block"><a href="https://www.cs.iastate.edu/people/koushik-howlader" target="_blank" rel="noopener">Koushik Howlader</a><sup>5</sup></span>
+          <span class="author-block"><a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank" rel="noopener">Tirtho Roy</a><sup>5,&dagger;</sup></span>
+        </div>
+      </div>
+      <div class="affils"><sup>1</sup>Rajshahi University of Engineering &amp; Technology &nbsp;&middot;&nbsp; <sup>2</sup>University of Dhaka &nbsp;&middot;&nbsp; <sup>3</sup>American International University-Bangladesh &nbsp;&middot;&nbsp; <sup>4</sup>Sonoma State University &nbsp;&middot;&nbsp; <sup>5</sup>Iowa State University</div>
+      <p class="corr"><sup>*</sup>First author &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author: <a href="mailto:tirtho@iastate.edu">tirtho@iastate.edu</a></p>
+      <div class="presenter"><img src="static/images/team/Ushashi.png" alt="Ushashi Bhattacharjee"><span>Presented at NeurIPS 2026 WiML by <b>Ushashi Bhattacharjee</b></span></div>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                      <!-- Paper PDF -->
- <span class="link-block">
-  <a href="static/paper/paper.pdf"
-     target="_blank"
-     class="external-link button is-normal is-rounded is-dark">
-    <span class="icon">
-      <i class="fas fa-file-pdf"></i>
-    </span>
-    <span>Paper</span>
-  </a>
-</span>
+      <div class="publication-links">
+        <span class="link-block"><a href="static/paper/paper.pdf" target="_blank" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+        <span class="link-block"><a href="https://neurips.cc/virtual/2026/157959" target="_blank" rel="noopener" class="button is-normal is-rounded is-nips"><span class="icon"><i class="fas fa-award"></i></span><span>NeurIPS Page</span></a></span>
+        <span class="link-block"><a href="https://neurips.cc/virtual/2026/affinity-event/137776" target="_blank" rel="noopener" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-users"></i></span><span>WiML</span></a></span>
+        <span class="link-block"><a href="https://openreview.net/forum?id=sWf7qfllPz" target="_blank" rel="noopener" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-book-open"></i></span><span>OpenReview</span></a></span>
+        <span class="link-block"><a href="#poster" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-image"></i></span><span>Poster</span></a></span>
+        <span class="link-block"><a href="#slides" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-chalkboard-teacher"></i></span><span>Slides</span></a></span>
+        <span class="link-block"><a href="https://arxiv.org/abs/2606.09898" target="_blank" rel="noopener" class="button is-normal is-rounded is-dark"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+        <span class="link-block"><a href="https://icca.aiub.edu/" target="_blank" rel="noopener" class="button is-normal is-rounded is-acm"><span class="icon"><i class="fas fa-book"></i></span><span>ICCA 2026</span></a></span>
+        <span class="link-block"><a class="button is-normal is-rounded is-dark is-soon" aria-disabled="true"><span class="icon"><i class="fab fa-github"></i></span><span>Code (soon)</span></a></span>
+        <span class="link-block"><a href="#BibTeX" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></a></span>
+      </div>
 
-      <!-- arXiv -->
-      <span class="link-block">
-          <a href="https://arxiv.org/abs/2606.09898" target="_blank"
-              class="external-link button is-normal is-rounded is-dark">
-              <span class="icon">
-                  <i class="ai ai-arxiv"></i>
-              </span>
-              <span>arXiv</span>
-          </a>
-      </span>
+      <!-- interactive demo -->
+      <div class="demo" id="demo" aria-label="Interactive: test AUROC by cohort and clinical head">
+        <div class="dq"><span class="tag">Try it</span><span>Pick a cancer and a clinical decision. Does any model win?</span></div>
+        <div class="ctl" id="demo-ctl"></div>
+        <div id="demo-plot"></div>
+        <p class="demo-note" id="demo-note">&nbsp;</p>
+      </div>
 
-      <!-- Code -->
-      <!-- TODO: point href at the code repository once it is public -->
-      <span class="link-block">
-          <a href="#" target="_blank"
-              class="external-link button is-normal is-rounded is-dark">
-              <span class="icon">
-                  <i class="fab fa-github"></i>
-              </span>
-              <span>Code (soon)</span>
-          </a>
-      </span>
-            </div>
-          </div>
+      <div class="stat-strip">
+        <div class="stat"><div class="num" data-to="2622">2,622</div><div class="lbl">TCGA patients in five solid-tumour cohorts</div></div>
+        <div class="stat"><div class="num" data-to="1706">1,706</div><div class="lbl">Reactome pathways, scored with ssGSEA</div></div>
+        <div class="stat"><div class="num">3 &times; 3</div><div class="lbl">architectures &times; clinical heads, trained jointly</div></div>
+        <div class="stat"><div class="num">2 of 15</div><div class="lbl">cohort&ndash;head cells with a significant gap between models</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Venues -->
+<section class="section" id="venues" style="padding-top:2rem;padding-bottom:2rem">
+  <div class="container reveal">
+    <div class="nips-band">
+      <div class="in">
+        <a class="logo" href="https://neurips.cc/virtual/2026/157959" target="_blank" rel="noopener"><img src="static/images/neurips_logo.svg" alt="NeurIPS: Neural Information Processing Systems"></a>
+        <div>
+          <div class="k">NeurIPS 2026 &middot; Women in Machine Learning (WiML)</div>
+          <h2>Presented at the <a href="https://neurips.cc/virtual/2026/affinity-event/137776" target="_blank" rel="noopener">WiML affinity event</a> at <a href="https://neurips.cc/virtual/2026/157959" target="_blank" rel="noopener">NeurIPS 2026</a></h2>
+          <p>Accepted at WiML @ NeurIPS 2026 after review on OpenReview, with reviewer ratings of 9, 8 and 6. Ushashi Bhattacharjee presents TRAPS at the WiML poster session. The NeurIPS listing names Sayantan Chakraborty, Ushashi Bhattacharjee and Tirtho Roy.</p>
+          <div class="meta"><span><i class="fas fa-user"></i>Presenter: Ushashi Bhattacharjee</span><span><i class="fas fa-chalkboard"></i>WiML Poster Session</span><span><i class="fas fa-check-circle"></i>Decision: Accept</span></div>
+        </div>
+        <div class="go">
+          <a class="p" href="https://neurips.cc/virtual/2026/157959" target="_blank" rel="noopener"><i class="fas fa-award"></i> Our poster on neurips.cc</a>
+          <a class="s" href="https://openreview.net/forum?id=sWf7qfllPz" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> OpenReview forum &amp; reviews</a>
+          <a class="s" href="https://neurips.cc/virtual/2026/affinity-event/137776" target="_blank" rel="noopener"><i class="fas fa-users"></i> WiML at NeurIPS 2026</a>
+          <a class="s" href="https://neurips.cc/virtual/2026/affinity-poster-session/180936" target="_blank" rel="noopener"><i class="fas fa-chalkboard"></i> WiML Poster Session</a>
+          <a class="s" href="#poster"><i class="fas fa-image"></i> Our poster</a>
+        </div>
+      </div>
+    </div>
+    <div class="nips-band alt">
+      <div class="in">
+        <div class="logo" style="display:grid;place-items:center;height:70px;border-radius:12px;background:#eaf2fb;color:#0b5394;font-family:'Google Sans',sans-serif;font-weight:700;font-size:1.3rem">ICCA<br><small style="font-size:.7rem;font-weight:600">2026 &middot; ACM</small></div>
+        <div>
+          <div class="k">Accepted paper &middot; ACM proceedings</div>
+          <h2>Accepted at the <a href="https://icca.aiub.edu/" target="_blank" rel="noopener">4th International Conference on Computing Advancements (ICCA 2026)</a></h2>
+          <p>The full paper appears in the ACM proceedings, and Sujoy Banik presented it at ICCA 2026 (Paper ID 606, Dhaka, 15&ndash;16 October 2026). The arXiv preprint stays available.</p>
+          <div class="meta"><span><i class="fas fa-user"></i>Presenter: Sujoy Banik</span><span><i class="fas fa-certificate"></i>Certificate No. icca2026-presenter-606</span></div>
+        </div>
+        <div class="go">
+          <a class="p" href="https://icca.aiub.edu/" target="_blank" rel="noopener"><i class="fas fa-book"></i> ICCA 2026</a>
+          <a class="s" href="https://arxiv.org/abs/2606.09898" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv 2606.09898</a>
+          <a class="s" href="#slides"><i class="fas fa-chalkboard-teacher"></i> ICCA talk slides</a>
+          <a class="s" href="#road"><i class="fas fa-camera"></i> Talk photo &amp; certificate</a>
+          <a class="s" href="static/paper/paper.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Paper PDF</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Teaser image -->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-       <h2 class="title is-3 has-text-centered">The TRAPS benchmark</h2>
-      <img src="static/images/overview.png" alt="TRAPS workflow: TCGA gene expression is mapped through Reactome into ssGSEA pathway activity scores, then fed to BINN, GraphPath, and PATH, which each emit three clinical predictions and pathway importance rankings">
-      <h2 class="subtitle has-text-centered">
-      TCGA gene expression and clinical records are converted into <b>Reactome pathway activity scores</b> via ssGSEA, giving every patient the same 1,706-dimensional input. Three biologically informed architectures &mdash; <b>BINN</b> (sparse Reactome hierarchy), <b>GraphPath</b> (multi-head graph attention), and <b>PATH</b> (edge-aware graph transformer) &mdash; are then trained jointly on three binary clinical heads: targeted molecular therapy (TMT), radiation therapy (RT), and overall survival beyond 180 days (OS&nbsp;&ge;&nbsp;6&nbsp;m). Shared representation, shared objective, byte-identical folds.
-      </h2>
+<!-- Poster -->
+<section class="section" id="poster" style="padding-top:1rem">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">WiML @ NeurIPS 2026</span><h2 class="title is-3">Poster</h2></div>
+    <div class="poster-card">
+      <img class="zoomable" src="static/poster/poster.jpg" alt="TRAPS poster for the WiML Workshop at NeurIPS 2026: dataset, methodology, main models, results table, AUROC heatmap and significant pathways" loading="lazy">
+      <div class="poster-bar">
+        <span><i class="fas fa-search-plus"></i> Click the poster to zoom; scroll or pinch to read any panel.</span>
+        <a class="pf-btn" href="static/poster/TRAPS_WiML_NeurIPS2026_poster.pdf" target="_blank"><i class="fas fa-download"></i> Poster PDF (36 &times; 24 in)</a>
+      </div>
     </div>
   </div>
 </section>
-<!-- End teaser image -->
 
+<!-- Slides -->
+<section class="section is-tint" id="slides">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">ICCA 2026 talk</span><h2 class="title is-3">Slides</h2></div>
+    <div class="deck" id="deck">
+      <div class="deck-stage">
+        <img id="deck-img" src="static/slides/s01.jpg" alt="TRAPS ICCA 2026 slides, slide 1 of 14">
+        <button type="button" class="deck-nav prev" id="deck-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="deck-nav next" id="deck-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="deck-bar">
+        <span class="deck-count"><b id="deck-n">1</b> / 14</span>
+        <div class="deck-prog"><span id="deck-prog"></span></div>
+        <button type="button" class="pf-btn" id="deck-full"><i class="fas fa-expand"></i> Full screen</button>
+        <a class="pf-btn" href="static/slides/TRAPS_ICCA2026_slides.pdf" target="_blank" download><i class="fas fa-download"></i> PDF</a>
+      </div>
+      <div class="deck-thumbs" id="deck-thumbs"></div>
+    </div>
+    <p class="note-sm">Talk at ICCA 2026 (Paper ID 606), presented by Sujoy Banik. Use the arrows, the arrow keys or a thumbnail to move through the 14 slides.</p>
+  </div>
+</section>
+
+<!-- On the road -->
+<section class="section is-tint" id="road">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Talks and posters</span><h2 class="title is-3">TRAPS on the road</h2></div>
+    <div class="road">
+      <figure class="stop">
+        <div class="ph"><img class="zoomable" src="static/images/road/icca2026_sujoy_banik.jpg" alt="Sujoy Banik at the ICCA 2026 photo frame, American International University-Bangladesh" loading="lazy"></div>
+        <figcaption><span class="when"><i class="far fa-calendar"></i> 15&ndash;16 Oct 2026 &middot; Dhaka</span><b>ICCA 2026, oral talk</b>Sujoy Banik presented TRAPS (Paper ID 606) at the 4th International Conference on Computing Advancements, American International University-Bangladesh. <a href="#slides">See the slides</a>.</figcaption>
+      </figure>
+      <figure class="stop" id="certificate">
+        <div class="ph cert-ph"><img class="zoomable" src="static/certificate/certificate.jpg" alt="ICCA 2026 Certificate of Presentation for TRAPS (Paper ID 606), presented by Sujoy Banik" loading="lazy"></div>
+        <figcaption><span class="when"><i class="fas fa-certificate"></i> No. icca2026-presenter-606</span><b>Certificate of Presentation</b>Issued by ICCA 2026 to Sujoy Banik for presenting TRAPS. <a href="static/certificate/ICCA2026_presentation_certificate.pdf" target="_blank">Certificate PDF</a>.</figcaption>
+      </figure>
+      <figure class="stop">
+        <div class="ph poster-ph"><img class="zoomable" src="static/poster/poster_small.jpg" alt="TRAPS WiML poster, NeurIPS 2026"><span class="who"><img src="static/images/team/Ushashi.png" alt="Ushashi Bhattacharjee">Ushashi Bhattacharjee</span></div>
+        <figcaption><span class="when"><i class="far fa-calendar"></i> December 2026 &middot; NeurIPS 2026</span><b>WiML poster, NeurIPS 2026</b>Ushashi Bhattacharjee presents TRAPS at the Women in Machine Learning poster session. <a href="#poster">See the poster</a> &middot; <a href="https://neurips.cc/virtual/2026/157959" target="_blank" rel="noopener">NeurIPS page</a> &middot; <a href="https://openreview.net/forum?id=sWf7qfllPz" target="_blank" rel="noopener">OpenReview</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- TL;DR -->
+<section class="section is-tint" id="tldr">
+  <div class="container reveal">
+    <div class="tldr-card">
+      <div class="hd"><i class="fas fa-lightbulb"></i> Why a harmonized benchmark?</div>
+      <div class="bd">
+        <p>Pathway-informed models have each been shown to work, but never against each other. P-NET, BINN, GraphPath and PATH were developed and evaluated under different datasets, labels, input features and endpoints. So it is unknown whether one architecture is generally better, or whether each simply suits the setting it was published in.</p>
+        <p>TRAPS removes that confound. Every model sees the same patients, the same Reactome/ssGSEA representation, the same multi-label objective and, at each of five seeds, byte-identical 80/10/10 stratified folds. Every gap carries a 95% confidence interval and a paired-bootstrap test. The question stops being <i>&ldquo;which model scored highest?&rdquo;</i> and becomes <i>&ldquo;which differences survive repeated evaluation?&rdquo;</i></p>
+        <p class="key"><b class="k">TL;DR</b>Under one fair protocol, the choice among pathway-informed architectures matters far less than isolated results suggest. <b>Short-term survival</b> is the one place where it matters: BINN is the strongest OS predictor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="section" id="overview">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Benchmark</span><h2 class="title is-3">One representation, three architectures, three heads</h2></div>
+    <div class="fig-card">
+      <img class="zoomable" src="static/images/overview.png" alt="TRAPS workflow: TCGA gene expression is mapped through Reactome into ssGSEA pathway activity scores, then fed to BINN, GraphPath, and PATH, which each emit three clinical predictions and pathway importance rankings">
+      <p class="description">TCGA gene expression and clinical records become <b>Reactome pathway activity scores</b> via ssGSEA, giving every patient the same 1,706-dimensional input. Three biologically informed architectures are trained jointly on three binary clinical heads. Click the figure to zoom.</p>
+    </div>
+    <div class="sites">
+      <div class="site" style="--c:#0072B2;--k:#fff"><div class="n"><i class="fas fa-sitemap"></i></div><h3>BINN</h3><p>A sparse network that follows the Reactome hierarchy, with auxiliary supervision at every depth.</p></div>
+      <div class="site" style="--c:#E69F00;--k:#2b1d00"><div class="n"><i class="fas fa-project-diagram"></i></div><h3>GraphPath</h3><p>Multi-head graph attention over the pathway graph.</p></div>
+      <div class="site" style="--c:#009E73;--k:#fff"><div class="n"><i class="fas fa-network-wired"></i></div><h3>PATH</h3><p>An edge-aware graph transformer with its own gene-membership pathway filter.</p></div>
+    </div>
+    <div class="contrib" style="margin-top:1.1rem">
+      <div class="cc"><span class="id">TMT</span><h3>Targeted molecular therapy</h3><p>Was the patient recorded as receiving targeted molecular therapy?</p></div>
+      <div class="cc"><span class="id">RT</span><h3>Radiation therapy</h3><p>Was the patient recorded as receiving radiation therapy?</p></div>
+      <div class="cc"><span class="id">OS</span><h3>Survival beyond 180 days</h3><p>Did the patient survive at least six months?</p></div>
+    </div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>The labels record <b>treatment exposure</b> in TCGA, the treatment a patient was documented as receiving, not a measured response to therapy.</span></div>
+  </div>
+</section>
 
 <!-- Abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Cancer treatment planning requires decisions across multiple clinical dimensions at once. Clinicians must determine whether a patient should receive targeted molecular therapy, radiation therapy, and whether they are likely to survive beyond six months. Existing pathway-informed deep learning models have been developed and tested in isolation, so it is unclear how they compare on a common footing. We present a harmonized benchmark for pathway-guided prediction of treatment assignment and short-term survival, evaluating three biologically informed architectures &mdash; BINN, GraphPath, and PATH &mdash; across five cancer cohorts drawn from The Cancer Genome Atlas, representing <b>2,622 patients</b> encoded using Reactome pathway activity scores. We emphasise that the labels reflect the treatment a patient was recorded as receiving in TCGA, i.e. <i>treatment exposure</i>, rather than a measured response to therapy. Each model is trained jointly on all three clinical outcomes over a shared Reactome pathway representation, with each architecture retaining its original reference training protocol; to our knowledge this is the first study to treat pathway-structured deep learning as a combined treatment-assignment and short-term survival prediction problem. Our results show that, once every architecture is evaluated on identical stratified folds with matched uncertainty quantification (five repeated splits and paired-bootstrap tests), <b>most inter-model differences fall within their 95% confidence intervals</b>: the architecture rankings reported when these models are studied in isolation are largely not statistically resolved. The one consistent and significant effect is that the sparse-hierarchy model BINN is the strongest survival (OS) predictor, significantly outperforming both graph models on breast-cancer OS (&Delta;AUROC up to 0.14, <i>p</i>&nbsp;&le;&nbsp;0.01) and leading on lung and prostate OS. For treatment-assignment prediction, targeted molecular therapy is best discriminated in the prostate cohort (AUROC &asymp; 0.80 for all three models), yet no architecture significantly outperforms the others on any TMT cohort; radiation-therapy assignment is weakly predicted throughout, consistent with the hypothesis that its drivers are largely clinical rather than transcriptomic. Under a fair unified protocol, then, the choice among pathway-informed architectures matters far less than prior isolated results suggest, with short-term survival prediction the clearest point of differentiation.
-          </p>
-        </div>
-      </div>
-    </div>
+<section class="section is-tint" id="abstract">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Paper</span><h2 class="title is-3">Abstract</h2></div>
+    <div class="prose has-text-justified"><p>Cancer treatment planning requires decisions across multiple clinical dimensions at once. Clinicians must determine whether a patient should receive targeted molecular therapy, radiation therapy, and whether they are likely to survive beyond six months. Existing pathway-informed deep learning models have been developed and tested in isolation, so it is unclear how they compare on a common footing. We present a harmonized benchmark for pathway-guided prediction of treatment assignment and short-term survival, evaluating three biologically informed architectures &mdash; BINN, GraphPath, and PATH &mdash; across five cancer cohorts drawn from The Cancer Genome Atlas, representing <b>2,622 patients</b> encoded using Reactome pathway activity scores. We emphasise that the labels reflect the treatment a patient was recorded as receiving in TCGA, i.e. <i>treatment exposure</i>, rather than a measured response to therapy. Each model is trained jointly on all three clinical outcomes over a shared Reactome pathway representation, with each architecture retaining its original reference training protocol; to our knowledge this is the first study to treat pathway-structured deep learning as a combined treatment-assignment and short-term survival prediction problem. Our results show that, once every architecture is evaluated on identical stratified folds with matched uncertainty quantification (five repeated splits and paired-bootstrap tests), <b>most inter-model differences fall within their 95% confidence intervals</b>: the architecture rankings reported when these models are studied in isolation are largely not statistically resolved. The one consistent and significant effect is that the sparse-hierarchy model BINN is the strongest survival (OS) predictor, significantly outperforming both graph models on breast-cancer OS (&Delta;AUROC up to 0.14, <i>p</i>&nbsp;&le;&nbsp;0.01) and leading on lung and prostate OS. For treatment-assignment prediction, targeted molecular therapy is best discriminated in the prostate cohort (AUROC &asymp; 0.80 for all three models), yet no architecture significantly outperforms the others on any TMT cohort; radiation-therapy assignment is weakly predicted throughout, consistent with the hypothesis that its drivers are largely clinical rather than transcriptomic. Under a fair unified protocol, then, the choice among pathway-informed architectures matters far less than prior isolated results suggest, with short-term survival prediction the clearest point of differentiation.</p></div>
   </div>
 </section>
-<!-- End Abstract -->
-
-
-<!-- Guiding question -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Why a harmonized benchmark?</h2>
-        <div class="content has-text-justified">
-          <p>
-            Pathway-informed models have each been shown to work &mdash; but never against each other. P-NET, BINN, GraphPath, and PATH were developed and evaluated under different datasets, labels, input features, and endpoints. So it is genuinely unknown whether one architecture is generally better, or whether each simply happens to suit the setting it was published in.
-          </p>
-          <p>
-            TRAPS removes that confound. Every model sees the same patients, the same Reactome/ssGSEA representation, the same multi-label objective, and &mdash; at each of five seeds &mdash; byte-identical 80/10/10 stratified folds. Every reported gap then carries a 95% confidence interval and a paired-bootstrap test. The question stops being <i>"which model scored highest?"</i> and becomes <i>"which differences survive repeated evaluation?"</i>
-          </p>
-          <p>
-            One honest caveat, stated in the paper and repeated here: each architecture keeps its original reference training protocol, including its optimiser, hyperparameters, and &mdash; for PATH &mdash; its own gene-membership pathway filter. The benchmark is harmonized at the level of <i>data, representation, and evaluation splits</i>, not a fully controlled head-to-head comparison.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End Guiding question -->
-
-
-<!-- Contributions -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Contributions</h2>
-        <div class="content has-text-left">
-          <ol>
-            <li><b>A harmonized TCGA benchmark</b> &mdash; pathway-based prediction of TMT, RT, and OS&nbsp;&ge;&nbsp;6&nbsp;m across five solid-tumour cohorts, sharing a common input representation and learning objective across architectures.</li>
-            <li><b>One representation for every patient</b> &mdash; the same Reactome and ssGSEA-based pathway encoding, making the input space consistent across cohorts and models.</li>
-            <li><b>Three pathway-informed architectures, adapted and compared</b> &mdash; BINN's sparse Reactome hierarchy, GraphPath's multi-head graph attention, and PATH's edge-aware graph transformer, each trained multi-task on all three heads.</li>
-            <li><b>Performance is phenotype-specific</b> &mdash; the strongest architecture changes depending on whether the target is therapy assignment or short-term survival, and most cross-model gaps do not survive paired bootstrapping at all.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End Contributions -->
-
 
 <!-- Cohorts -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Five cohorts, three heads, 2,622 patients</h2>
-      <div class="columns is-centered">
-        <div class="column is-four-fifths">
-          <div class="table-container">
-            <table class="table is-fullwidth is-narrow is-hoverable" style="font-size: 0.85rem;">
-              <thead>
-                <tr>
-                  <th>Cancer type</th>
-                  <th class="has-text-right"><i>n</i></th>
-                  <th class="has-text-right">TMT <i>n</i>&nbsp;(%)</th>
-                  <th class="has-text-right">RT <i>n</i>&nbsp;(%)</th>
-                  <th class="has-text-right">OS&nbsp;&ge;&nbsp;6&nbsp;m <i>n</i>&nbsp;(%)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Breast</td><td class="has-text-right">618</td><td class="has-text-right">571 (92%)</td><td class="has-text-right">345 (56%)</td><td class="has-text-right">462 (75%)</td></tr>
-                <tr><td>Prostate</td><td class="has-text-right">496</td><td class="has-text-right">54 (11%)</td><td class="has-text-right">61 (12%)</td><td class="has-text-right">480 (97%)</td></tr>
-                <tr><td>Head &amp; Neck</td><td class="has-text-right">429</td><td class="has-text-right">150 (35%)</td><td class="has-text-right">274 (64%)</td><td class="has-text-right">395 (92%)</td></tr>
-                <tr><td>Thyroid</td><td class="has-text-right">109</td><td class="has-text-right">7 (6%)</td><td class="has-text-right">61 (56%)</td><td class="has-text-right">108 (99%)</td></tr>
-                <tr><td>Lung</td><td class="has-text-right">970</td><td class="has-text-right">311 (32%)</td><td class="has-text-right">124 (13%)</td><td class="has-text-right">863 (89%)</td></tr>
-                <tr class="has-background-white-ter">
-                  <td><b>Total</b></td><td class="has-text-right"><b>2,622</b></td>
-                  <td class="has-text-right"><b>1,093 (42%)</b></td>
-                  <td class="has-text-right"><b>865 (33%)</b></td>
-                  <td class="has-text-right"><b>2,308 (88%)</b></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="description has-text-centered">
-            Per-cohort sample counts and positive prevalence for each clinical head. Gene expression is aggregated into <b>1,706 curated Reactome pathways</b> (10&ndash;1,000 genes each), scored per sample with ssGSEA and normalised to [0,&nbsp;1]. TMT&nbsp;=&nbsp;targeted molecular therapy; RT&nbsp;=&nbsp;radiation therapy; OS&nbsp;=&nbsp;overall survival. Note the severe class imbalance in several cells &mdash; thyroid TMT rests on 7 positives, and thyroid OS on a single negative patient.
-          </p>
-        </div>
+<section class="section" id="cohorts">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Data</span><h2 class="title is-3">Five cohorts, three heads, 2,622 patients</h2></div>
+    <div class="chart-card">
+      <h3 class="ch-title">Positive prevalence per clinical head</h3>
+      <p class="ch-sub">Each bar is the share of patients with a positive label. Hover a bar for the count.</p>
+      <div class="cohort-bars" id="cohort-bars">
+        <div class="cb head"><span>Cohort</span><span class="n"><i>n</i></span><div class="hs"><div>TMT</div><div>RT</div><div>OS &ge; 6 m</div></div></div>
       </div>
     </div>
+    <p class="note-sm">Gene expression is aggregated into <b>1,706 curated Reactome pathways</b> (10&ndash;1,000 genes each), scored per sample with ssGSEA and normalised to [0,&nbsp;1]. Several cells are severely imbalanced: thyroid TMT rests on 7 positives, and thyroid OS on a single negative patient.</p>
   </div>
 </section>
-<!-- End Cohorts -->
 
-
-<!-- Main results table -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Main results: AUROC with confidence intervals</h2>
-      <div class="columns is-centered">
-        <div class="column is-full">
-          <div class="table-container">
-            <table class="table is-fullwidth is-narrow is-hoverable" style="font-size: 0.82rem;">
-              <thead>
-                <tr>
-                  <th>Cohort</th><th>Head</th>
-                  <th class="has-text-centered">BINN</th>
-                  <th class="has-text-centered">GraphPath</th>
-                  <th class="has-text-centered">PATH</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td rowspan="3">Breast</td><td>TMT</td><td class="has-text-centered">0.52 [0.40, 0.65]</td><td class="has-text-centered">0.57 [0.52, 0.63]</td><td class="has-text-centered">0.50 [0.43, 0.57]</td></tr>
-                <tr><td>RT</td><td class="has-text-centered">0.53 [0.47, 0.59]</td><td class="has-text-centered">0.58 [0.47, 0.69]</td><td class="has-text-centered">0.51 [0.41, 0.62]</td></tr>
-                <tr class="has-background-white-bis"><td>OS</td><td class="has-text-centered"><b>0.66 [0.60, 0.72]</b></td><td class="has-text-centered">0.56 [0.50, 0.61]</td><td class="has-text-centered">0.53 [0.49, 0.58]</td></tr>
-
-                <tr><td rowspan="3">Lung</td><td>TMT</td><td class="has-text-centered">0.54 [0.53, 0.56]</td><td class="has-text-centered">0.49 [0.47, 0.51]</td><td class="has-text-centered">0.48 [0.43, 0.54]</td></tr>
-                <tr><td>RT</td><td class="has-text-centered">0.55 [0.47, 0.63]</td><td class="has-text-centered">0.50 [0.49, 0.52]</td><td class="has-text-centered">0.54 [0.47, 0.61]</td></tr>
-                <tr><td>OS</td><td class="has-text-centered"><b>0.57 [0.51, 0.62]</b></td><td class="has-text-centered">0.49 [0.44, 0.55]</td><td class="has-text-centered">0.52 [0.47, 0.58]</td></tr>
-
-                <tr><td rowspan="3">Prostate</td><td>TMT</td><td class="has-text-centered">0.80 [0.70, 0.90]</td><td class="has-text-centered">0.79 [0.70, 0.88]</td><td class="has-text-centered">0.82 [0.72, 0.92]</td></tr>
-                <tr><td>RT</td><td class="has-text-centered">0.69 [0.50, 0.88]</td><td class="has-text-centered">0.62 [0.42, 0.82]</td><td class="has-text-centered">0.66 [0.53, 0.79]</td></tr>
-                <tr><td>OS</td><td class="has-text-centered"><b>0.73 [0.63, 0.82]</b></td><td class="has-text-centered">0.66 [0.53, 0.78]</td><td class="has-text-centered">0.45 [0.27, 0.63]</td></tr>
-
-                <tr><td rowspan="3">Head &amp; Neck</td><td>TMT</td><td class="has-text-centered">0.62 [0.55, 0.70]</td><td class="has-text-centered">0.58 [0.53, 0.63]</td><td class="has-text-centered">0.57 [0.49, 0.66]</td></tr>
-                <tr class="has-background-white-bis"><td>RT</td><td class="has-text-centered"><b>0.63 [0.58, 0.69]</b></td><td class="has-text-centered">0.56 [0.49, 0.63]</td><td class="has-text-centered">0.53 [0.46, 0.60]</td></tr>
-                <tr><td>OS</td><td class="has-text-centered">0.70 [0.61, 0.78]</td><td class="has-text-centered">0.67 [0.49, 0.86]</td><td class="has-text-centered">0.70 [0.50, 0.91]</td></tr>
-
-                <tr><td rowspan="3">Thyroid</td><td>TMT</td><td class="has-text-centered">0.64 [0.24, 1.04]</td><td class="has-text-centered">0.71 [0.50, 0.93]</td><td class="has-text-centered">0.76 [0.48, 1.04]</td></tr>
-                <tr><td>RT</td><td class="has-text-centered">0.31 [0.12, 0.51]</td><td class="has-text-centered">0.37 [0.13, 0.60]</td><td class="has-text-centered">0.34 [0.23, 0.45]</td></tr>
-                <tr><td>OS<sup>&dagger;</sup></td><td class="has-text-centered">0.20</td><td class="has-text-centered">0.10</td><td class="has-text-centered">0.30</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="description has-text-centered">
-            Held-out test AUROC (mean&nbsp;[95% CI] over five identical-split repeats). At a fixed repeat, all three models are evaluated on byte-identical 80/10/10 stratified folds. <b>Bold</b> marks the two cells where a paired-bootstrap test resolves the difference as significant: BINN over both graph models on <b>breast OS</b> (&Delta;AUROC 0.10, <i>p</i>&nbsp;=&nbsp;0.010 vs. GraphPath; 0.14, <i>p</i>&nbsp;=&nbsp;0.001 vs. PATH) and BINN over GraphPath on <b>head&nbsp;&amp;&nbsp;neck RT</b> (&Delta;AUROC 0.06, <i>p</i>&nbsp;=&nbsp;0.013); BINN also leads lung and prostate OS. <sup>&dagger;</sup>Thyroid OS is degenerate &mdash; the cohort contains a single OS-negative patient &mdash; and its estimates are flagged as underpowered rather than interpretable. Everywhere else, the confidence intervals overlap.
-          </p>
-        </div>
-      </div>
+<!-- Results -->
+<section class="section is-tint" id="results">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Main results</span><h2 class="title is-3">No architecture dominates</h2></div>
+    <div class="fig-card">
+      <img class="zoomable" src="static/images/fig.png" alt="Grouped bar chart of test AUROC for BINN, GraphPath, and PATH across three clinical heads and five cohorts, with 95% confidence intervals and a dashed chance line at 0.50" loading="lazy">
+      <p class="description">Test AUROC across cohorts and clinical heads, averaged over five identical-split repeats, with 95% CIs (BINN blue, GraphPath orange, PATH green; dashed line = chance). Hatched bars (&dagger;) are single-split or underpowered cells. Use the explorer at the top of the page to read any cell with its interval.</p>
     </div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>Only two cells resolve: BINN over both graph models on <b>breast OS</b> (&Delta;AUROC 0.10, <i>p</i>&nbsp;=&nbsp;0.010 vs. GraphPath; 0.14, <i>p</i>&nbsp;=&nbsp;0.001 vs. PATH) and BINN over GraphPath on <b>head &amp; neck RT</b> (&Delta;AUROC 0.06, <i>p</i>&nbsp;=&nbsp;0.013). Everywhere else, the confidence intervals overlap.</span></div>
   </div>
 </section>
-<!-- End Main results table -->
-
-
-<!-- Bar chart -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3 has-text-centered">No architecture dominates</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="publication-image">
-            <img src="static/images/fig.png" alt="Grouped bar chart of test AUROC for BINN, GraphPath, and PATH across three clinical heads and five cohorts, with 95% confidence intervals and a dashed chance line at 0.50" style="width: 92%; height: auto;">
-          </div>
-          <p class="description">
-            Test AUROC across cohorts and clinical heads, averaged over five identical-split repeats, with 95% CIs. Colours follow the colourblind-safe Okabe&ndash;Ito palette: BINN blue, GraphPath orange, PATH green; the dashed line marks chance (0.50). Hatched bars (&dagger;) are single-split or underpowered cells that lack a reliable CI. Three heads &times; five cohorts &times; three models makes the headline finding immediate: <b>no single architecture dominates uniformly</b>, and many head-to-head gaps have intervals that include zero.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End Bar chart -->
-
 
 <!-- Heatmap -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3 has-text-centered">The cohort matters more than the model</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="publication-image">
-            <img src="static/images/fig2.png" alt="Heatmap of mean test AUROC per model-cohort cell for each clinical head, with every cell annotated with its numeric value" style="width: 100%; height: auto;">
-          </div>
-          <p class="description">
-            Mean test AUROC per (model, cohort) cell for each clinical head, on a perceptually uniform colourblind-safe sequential map; darker is higher and the colourbar marks chance (0.50). Every cell is annotated so colour is never the sole channel. Read across the rows rather than down them: on TMT, discrimination is driven overwhelmingly by <i>which cohort</i> &mdash; all three models reach AUROC&nbsp;&asymp;&nbsp;0.80 on prostate, the most targetable-driver-defined cohort, while collapsing toward chance on breast and lung. <b>None of the inter-model TMT contrasts is significant in any cohort.</b>
-          </p>
-        </div>
+<section class="section" id="heatmap">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Interactive</span><h2 class="title is-3">The cohort matters more than the model</h2></div>
+    <div class="chart-card" style="max-width:760px">
+      <h3 class="ch-title">Mean test AUROC per model and cohort</h3>
+      <p class="ch-sub">Switch the clinical head. Darker is higher. &#9733; marks a significant paired-bootstrap gap, &dagger; a degenerate cell. Hover a cell for its interval.</p>
+      <div class="ctl" id="heat-ctl"></div>
+      <div class="hm" id="heat"></div>
+      <div class="hm-key"><span>0.30</span><span class="ramp" style="background:linear-gradient(90deg,rgb(240,246,252),rgb(8,48,107))"></span><span>0.85</span></div>
+    </div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>Read across the rows, not down the columns. On TMT all three models reach AUROC &asymp; 0.80 on prostate and fall toward chance on breast and lung. <b>None of the TMT contrasts between models is significant in any cohort.</b></span></div>
+    <p class="paper-fig" style="text-align:center;margin-top:.8rem"><button type="button" class="pf-btn" onclick="document.getElementById('pf2').click()"><i class="fas fa-image"></i> See the heatmap as printed in the paper</button><img id="pf2" class="zoomable" src="static/images/fig2.png" alt="Heatmap of mean test AUROC per model-cohort cell for each clinical head" hidden></p>
+  </div>
+</section>
+
+<!-- Single splits -->
+<section class="section is-tint" id="splits">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Protocol</span><h2 class="title is-3">Single splits mislead</h2></div>
+    <div class="chart-card" style="max-width:760px" id="split">
+      <h3 class="ch-title">One split against five identical-fold repeats</h3>
+      <p class="ch-sub">Switch between the isolated result and the repeated protocol.</p>
+      <div class="ctl" id="split-ctl"></div>
+    </div>
+    <p class="note-sm split-note" id="split-note">&nbsp;</p>
+    <div class="contrib" style="margin-top:1.2rem">
+      <div class="cc"><span class="id">Survival</span><h3>Where architecture matters</h3><p>BINN is the most consistent OS predictor and the only model whose advantage is statistically resolved, plausibly because its multi-depth auxiliary supervision propagates loss through every layer of the Reactome hierarchy.</p></div>
+      <div class="cc"><span class="id">Therapy</span><h3>Where it does not</h3><p>No architecture significantly outperforms the others on any TMT cohort. RT is weakly predicted throughout, consistent with, though not proof of, the hypothesis that radiation-assignment drivers are largely clinical rather than transcriptomic.</p></div>
+      <div class="cc"><span class="id">Protocol</span><h3>The contribution</h3><p>Less any single winner than the protocol: shared data, preprocessing, training and evaluation, with confidence intervals and paired-bootstrap tests deciding which differences are real.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Biology -->
+<section class="section" id="biology">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Interpretation</span><h2 class="title is-3">Errors and biology</h2></div>
+    <div class="fig-pair">
+      <div class="fig-card">
+        <img class="zoomable" src="static/images/fig3.png" alt="Confusion-matrix counts for BINN, GraphPath, and PATH on the breast test fold at the 0.5 decision threshold" loading="lazy">
+        <p class="description"><b>Where the errors are.</b> Breast test fold at the 0.5 threshold. On TMT every model recovers every positive case (TP&nbsp;=&nbsp;50 of 50), but with only 12 TMT-negatives in the fold, BINN and GraphPath assign every patient to the positive class. High AUROC in an imbalanced cell is not a clinically usable decision rule.</p>
+      </div>
+      <div class="fig-card">
+        <img class="zoomable" src="static/images/fig5.png" alt="Normalised pathway importance scores for BINN and GraphPath across the TMT, RT, and OS heads on the breast cohort" loading="lazy">
+        <p class="description"><b>Do the models agree on the biology?</b> The strongest convergent signal is <b>ERK/MAPK Targets</b>, ranked highly by both BINN and GraphPath across cohorts and heads; RT also converges on <b>Receptor-Mediated Mitophagy</b> and <b>VEGFR2-Mediated Vascular Permeability</b>. These remain literature-supported hypotheses, not validated findings.</p>
       </div>
     </div>
   </div>
 </section>
-<!-- End Heatmap -->
-
-
-<!-- Reliability -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3 has-text-centered">Where the errors actually are</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="publication-image">
-            <img src="static/images/fig3.png" alt="Confusion-matrix counts for BINN, GraphPath, and PATH on the breast test fold at the 0.5 decision threshold, for each clinical head" style="width: 88%; height: auto;">
-          </div>
-          <p class="description">
-            Confusion-matrix counts on the breast test fold at the 0.5 threshold, computed on identical held-out folds for all three models. On the TMT head every model recovers essentially every positive case (FN&nbsp;=&nbsp;0; TP&nbsp;=&nbsp;50 of 50), so recall is saturated &mdash; pathway-level features do capture targetable molecular drivers. The difficulty lies entirely in the small negative subgroup: with only 12 TMT-negatives in the fold, BINN and GraphPath assign every patient to the positive class. High AUROC in an imbalanced cell is not the same as a clinically usable decision rule.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End Reliability -->
-
-
-<!-- Pathway importance -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3 has-text-centered">Do the models agree on the biology?</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="publication-image">
-            <img src="static/images/fig5.png" alt="Normalised pathway importance scores for BINN and GraphPath across the TMT, RT, and OS heads on the breast cohort, with arrows flagging large between-model differences" style="width: 100%; height: auto;">
-          </div>
-          <p class="description">
-            Normalised pathway importance for BINN (gradient&nbsp;&times;&nbsp;input attribution) and GraphPath (attention-derived importance) across the three clinical heads, breast cohort. PATH is absent because it produces no pathway-level importance scores. Arrows flag pathways differing by &gt;&nbsp;0.50 &mdash; a heuristic for manual review, <i>not</i> a significance threshold. The strongest convergent signal is <b>ERK/MAPK Targets</b>, ranked highly by both models across multiple cohorts and all three heads; RT additionally converges on <b>Receptor-Mediated Mitophagy</b> and <b>VEGFR2-Mediated Vascular Permeability</b>. That two fundamentally different attribution mechanisms agree is what makes the signal interesting &mdash; but these remain literature-supported hypotheses, not validated findings.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End Pathway importance -->
-
-
-<!-- Takeaway -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">What survives repeated evaluation</h2>
-        <div class="content has-text-justified">
-          <p>
-            <b>Survival is where architecture matters.</b> BINN is the most consistent OS predictor and the only model whose advantage is statistically resolved &mdash; plausibly because its multi-depth auxiliary supervision propagates loss through every layer of the Reactome hierarchy, reinforcing broad transcriptional survival signals distributed across pathway levels.
-          </p>
-          <p>
-            <b>Therapy assignment is not.</b> No architecture significantly outperforms the others on any TMT cohort. RT is weakly predicted throughout &mdash; consistent with, though not proof of, the hypothesis that radiation-assignment drivers are largely clinical rather than transcriptomic.
-          </p>
-          <p>
-            <b>Single splits mislead.</b> GraphPath's headline "0.92 prostate TMT" from isolated evaluation becomes <b>0.79&nbsp;[0.70,&nbsp;0.88]</b> across five identical-fold repeats &mdash; statistically indistinguishable from BINN (0.80) and PATH (0.82). Likewise, a perfect thyroid OS-F1 does not survive repeated evaluation. These are exactly the split-dependent artefacts a repeated-split protocol is built to expose.
-          </p>
-          <p>
-            The contribution here is less any single winner than the protocol: a shared data, preprocessing, training, and evaluation setup under which pathway-based models can be compared on equal terms, with confidence intervals and paired-bootstrap tests deciding which differences are real.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End Takeaway -->
-
 
 <!-- Limitations -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Limitations</h2>
-        <div class="content has-text-left">
-          <ul>
-            <li><b>Exposure, not response.</b> Labels record the treatment a patient was documented as receiving in TCGA, not a measured response to therapy. Validation on true response endpoints is still needed.</li>
-            <li><b>Thin cells.</b> Thyroid TMT rests on 7 positives; prostate and thyroid OS are severely imbalanced. Uncertainty stays substantial despite repeated stratified splits and paired bootstrapping.</li>
-            <li><b>Protocol scope.</b> Repeated random splits rather than full <i>k</i>-fold cross-validation, and no external validation cohort.</li>
-            <li><b>Fixed-horizon survival.</b> OS is a binary 180-day outcome; censoring and time-to-event dynamics are not modelled.</li>
-            <li><b>Unequal pathway coverage.</b> PATH's gene-membership filter admits 1,431 of the 1,706 shared Reactome pathways, leaving out 275 with fewer than 15 genes &mdash; including 7 of the 23 pathways surfaced by the importance analysis. A shared minimum-gene threshold would standardise this.</li>
-          </ul>
-        </div>
-      </div>
+<section class="section is-tint" id="limits">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Read this too</span><h2 class="title is-3">Limitations</h2></div>
+    <div class="limits">
+      <div class="limit"><b>Exposure, not response</b>Labels record the treatment a patient was documented as receiving in TCGA, not a measured response to therapy.</div>
+      <div class="limit"><b>Thin cells</b>Thyroid TMT rests on 7 positives; prostate and thyroid OS are severely imbalanced.</div>
+      <div class="limit"><b>Protocol scope</b>Repeated random splits rather than full <i>k</i>-fold cross-validation, and no external validation cohort.</div>
+      <div class="limit"><b>Fixed-horizon survival</b>OS is a binary 180-day outcome; censoring and time-to-event dynamics are not modelled.</div>
+      <div class="limit"><b>Unequal pathway coverage</b>PATH's filter admits 1,431 of the 1,706 shared pathways, leaving out 7 of the 23 pathways surfaced by the importance analysis.</div>
+      <div class="limit"><b>Original protocols kept</b>Each architecture keeps its reference optimiser and hyperparameters, so the benchmark is harmonized in data, representation and splits, not a fully controlled head-to-head.</div>
     </div>
   </div>
 </section>
-<!-- End Limitations -->
 
-
-<!--BibTeX -->
+<!-- BibTeX -->
 <section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <p><i>Status: accepted for presentation at ICCA 2026 (ACM Proceedings); the arXiv preprint remains available. The BibTeX below will be updated once the ACM record is published.</i></p>
-      <pre><code>@misc{banik2026traps,
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Cite</span><h2 class="title is-3">BibTeX</h2></div>
+    <p class="bib-status">Accepted at ICCA 2026 (ACM Proceedings). The entry below matches the arXiv record and will be updated once the ACM record is published.</p>
+    <div class="bib-wrap">
+      <button class="copy-btn" type="button" data-copy="bibtex"><i class="far fa-copy"></i> Copy</button>
+      <pre><code id="bibtex">@misc{banik2026traps,
   title         = {TRAPS: Therapeutic Response Analysis via Pathway-informed Stratification},
   author        = {Banik, Sujoy and Chakraborty, Sayantan and Das Toma, Boishakhi and
                    Ghafoor, Zainab and Bhattacharjee, Ushashi and Howlader, Koushik and
@@ -459,161 +429,75 @@
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2606.09898}
 }</code></pre>
-      <p class="eql-cntrb"><i>Note: the arXiv v1 record is titled &ldquo;Therapeutic Response Analysis&hellip;&rdquo;, while the ICCA&nbsp;2026 camera-ready is titled &ldquo;Treatment-Assignment Prediction&hellip;&rdquo;. The BibTeX above matches the arXiv record so the citation resolves; the two titles should be reconciled on the next arXiv revision.</i></p>
+    </div>
+    <p class="note-sm">The arXiv v1 record is titled &ldquo;Therapeutic Response Analysis&hellip;&rdquo;, while the ICCA&nbsp;2026 camera-ready is titled &ldquo;Treatment-Assignment Prediction&hellip;&rdquo;.</p>
   </div>
 </section>
 
-
 <!-- Team -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width has-text-centered">
-        <h2 class="title is-3">
-          <span class="dvima">Team</span>
-        </h2>
-        <div class="columns is-multiline is-centered">
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://scholar.google.com/citations?user=fK3ZuCcAAAAJ&amp;hl=en" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Sujoy.png" alt="Sujoy Banik" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Sujoy Banik</span>
-            </a>
-            <p class="team-links">
-              <a href="https://scholar.google.com/citations?user=fK3ZuCcAAAAJ&amp;hl=en" target="_blank"
-                 aria-label="Sujoy Banik on Google Scholar" style="border-bottom: none;">
-                <span class="icon"><i class="ai ai-google-scholar"></i></span>
-              </a>
-            </p>
-            <p class="eql-cntrb"><i>First author</i></p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://sayantan1416.github.io/" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Sayantan.png?v=2" alt="Sayantan Chakraborty" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Sayantan Chakraborty</span>
-            </a>
-            <p class="team-links">
-              <a href="https://sayantan1416.github.io/" target="_blank"
-                 aria-label="Sayantan Chakraborty's homepage" style="border-bottom: none;">
-                <span class="icon"><i class="fas fa-globe"></i></span>
-              </a>
-              <a href="https://www.linkedin.com/in/sayantan-chakraborty-1416p/" target="_blank"
-                 aria-label="Sayantan Chakraborty on LinkedIn" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-linkedin"></i></span>
-              </a>
-              <a href="https://scholar.google.com/citations?user=QfxvioMAAAAJ&amp;hl=en" target="_blank"
-                 aria-label="Sayantan Chakraborty on Google Scholar" style="border-bottom: none;">
-                <span class="icon"><i class="ai ai-google-scholar"></i></span>
-              </a>
-            </p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://www.linkedin.com/in/boishakhi-das-toma-a53368429" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Boishakhi.png" alt="Boishakhi Das Toma" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Boishakhi Das Toma</span>
-            </a>
-            <p class="team-links">
-              <a href="https://www.linkedin.com/in/boishakhi-das-toma-a53368429" target="_blank"
-                 aria-label="Boishakhi Das Toma on LinkedIn" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-linkedin"></i></span>
-              </a>
-              <a href="https://www.researchgate.net/profile/Boishakhi-Toma" target="_blank"
-                 aria-label="Boishakhi Das Toma on ResearchGate" style="border-bottom: none;">
-                <span class="icon"><i class="ai ai-researchgate"></i></span>
-              </a>
-            </p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://www.linkedin.com/in/zainab-ghafoor-8aa984333/" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Zainab.png" alt="Zainab Ghafoor" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Zainab Ghafoor</span>
-            </a>
-            <p class="team-links">
-              <a href="https://www.linkedin.com/in/zainab-ghafoor-8aa984333/" target="_blank"
-                 aria-label="Zainab Ghafoor on LinkedIn" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-linkedin"></i></span>
-              </a>
-              <a href="https://scholar.google.com/citations?user=X-MfR9QAAAAJ&amp;hl=en" target="_blank"
-                 aria-label="Zainab Ghafoor on Google Scholar" style="border-bottom: none;">
-                <span class="icon"><i class="ai ai-google-scholar"></i></span>
-              </a>
-            </p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Ushashi.png" alt="Ushashi Bhattacharjee" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Ushashi Bhattacharjee</span>
-            </a>
-            <p class="team-links">
-              <a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank"
-                 aria-label="Ushashi Bhattacharjee on LinkedIn" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-linkedin"></i></span>
-              </a>
-              <a href="https://scholar.google.com/citations?user=nE0JzCEAAAAJ&amp;hl=en" target="_blank"
-                 aria-label="Ushashi Bhattacharjee on Google Scholar" style="border-bottom: none;">
-                <span class="icon"><i class="ai ai-google-scholar"></i></span>
-              </a>
-            </p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://www.cs.iastate.edu/people/koushik-howlader" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Koushik.png" alt="Koushik Howlader" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Koushik Howlader</span>
-            </a>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Tirtho.png" alt="Tirtho Roy" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Tirtho Roy</span>
-            </a>
-            <p class="eql-cntrb"><i>Corresponding author</i></p>
-          </div>
-
-        </div>
-      </div>
+<section class="section is-tint" id="team">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">People</span><h2 class="title is-3">Team</h2></div>
+    <div class="team">
+      <div class="member"><a href="https://scholar.google.com/citations?user=fK3ZuCcAAAAJ&amp;hl=en" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Sujoy.png" alt="Sujoy Banik"></div><div class="nm">Sujoy Banik</div></a><div class="af">RUET</div><div class="role">First author</div></div>
+      <div class="member"><a href="https://sayantan1416.github.io/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Sayantan.png?v=2" alt="Sayantan Chakraborty"></div><div class="nm">Sayantan Chakraborty</div></a><div class="af">University of Dhaka</div><div class="links2"><a href="https://www.linkedin.com/in/sayantan-chakraborty-1416p/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://scholar.google.com/citations?user=QfxvioMAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a></div></div>
+      <div class="member"><a href="https://www.linkedin.com/in/boishakhi-das-toma-a53368429" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Boishakhi.png" alt="Boishakhi Das Toma"></div><div class="nm">Boishakhi Das Toma</div></a><div class="af">AIUB</div><div class="links2"><a href="https://www.researchgate.net/profile/Boishakhi-Toma" target="_blank" rel="noopener" aria-label="ResearchGate"><i class="ai ai-researchgate"></i></a></div></div>
+      <div class="member"><a href="https://www.linkedin.com/in/zainab-ghafoor-8aa984333/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Zainab.png" alt="Zainab Ghafoor"></div><div class="nm">Zainab Ghafoor</div></a><div class="af">Sonoma State University</div><div class="links2"><a href="https://scholar.google.com/citations?user=X-MfR9QAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a></div></div>
+      <div class="member"><a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Ushashi.png" alt="Ushashi Bhattacharjee"></div><div class="nm">Ushashi Bhattacharjee</div></a><div class="af">Iowa State University</div><div class="role">WiML presenter</div></div>
+      <div class="member"><a href="https://www.cs.iastate.edu/people/koushik-howlader" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Koushik.png" alt="Koushik Howlader"></div><div class="nm">Koushik Howlader</div></a><div class="af">Iowa State University</div></div>
+      <div class="member"><a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Tirtho.png" alt="Tirtho Roy"></div><div class="nm">Tirtho Roy</div></a><div class="af">Iowa State University</div><div class="role">Corresponding author</div></div>
     </div>
   </div>
 </section>
-<!-- End Team -->
 
-
-  <footer class="footer">
+<footer class="footer">
   <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
+    <div class="content has-text-centered">
+      <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
     </div>
   </div>
 </footer>
 
-  </body>
-  </html>
+<script src="static/js/ui.js"></script>
+<script src="static/js/site.js"></script>
+<script>
+(function () {
+  var C = [['Breast', 618, [571, 345, 462]], ['Prostate', 496, [54, 61, 480]], ['Head & Neck', 429, [150, 274, 395]], ['Thyroid', 109, [7, 61, 108]], ['Lung', 970, [311, 124, 863]], ['Total', 2622, [1093, 865, 2308]]];
+  var HC = ['#0072B2', '#E69F00', '#009E73'], HN = ['TMT', 'RT', 'OS ≥ 6 m'], host = document.getElementById('cohort-bars');
+  C.forEach(function (c) {
+    var r = document.createElement('div'); r.className = 'cb';
+    r.innerHTML = '<span class="nm">' + c[0] + '</span><span class="n">' + c[1].toLocaleString('en-US') + '</span><div class="hs">' + c[2].map(function (p, i) {
+      var pc = Math.round(p / c[1] * 100);
+      return '<div class="hb" data-t="' + c[0] + ', ' + HN[i] + ': <b>' + p.toLocaleString('en-US') + '</b> of ' + c[1].toLocaleString('en-US') + ' (' + pc + '%)"><span style="width:0;background:' + HC[i] + '55" data-w="' + pc + '"></span><em>' + pc + '%</em></div>';
+    }).join('') + '</div>';
+    host.appendChild(r);
+  });
+  host.querySelectorAll('.hb').forEach(function (b) { UI.tip(b, function () { return b.dataset.t; }); });
+  function grow() { host.querySelectorAll('.hb span').forEach(function (s) { s.style.width = s.dataset.w + '%'; }); }
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { grow(); io.disconnect(); } }); io.observe(host); } else grow();
+})();
+</script>
+<script>
+(function () {
+  var N = 14, i = 1, img = document.getElementById('deck-img'), th = document.getElementById('deck-thumbs');
+  function src(k) { return 'static/slides/s' + (k < 10 ? '0' : '') + k + '.jpg'; }
+  for (var k = 1; k <= N; k++) { (function (k) { var t = document.createElement('img'); t.src = src(k); t.alt = 'Slide ' + k; t.loading = 'lazy'; t.addEventListener('click', function () { go(k); }); th.appendChild(t); })(k); }
+  function go(k) {
+    i = Math.max(1, Math.min(N, k)); img.src = src(i); img.alt = 'TRAPS ICCA 2026 slides, slide ' + i + ' of ' + N;
+    document.getElementById('deck-n').textContent = i; document.getElementById('deck-prog').style.width = (i / N * 100) + '%';
+    th.querySelectorAll('img').forEach(function (t, j) { t.classList.toggle('on', j === i - 1); if (j === i - 1) th.scrollTo({ left: t.offsetLeft - th.clientWidth / 2 + 48, behavior: 'smooth' }); });
+    if (i < N) { var pre = new Image(); pre.src = src(i + 1); }
+  }
+  document.getElementById('deck-prev').addEventListener('click', function () { go(i - 1); });
+  document.getElementById('deck-next').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('deck-full').addEventListener('click', function () { var st = document.querySelector('.deck-stage'); if (st.requestFullscreen) st.requestFullscreen(); });
+  var deck = document.getElementById('deck'), inView = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: .4 }).observe(deck);
+  document.addEventListener('keydown', function (ev) { if (!inView && !document.fullscreenElement) return; if (ev.key === 'ArrowRight') go(i + 1); if (ev.key === 'ArrowLeft') go(i - 1); });
+  var x0 = null; img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  go(1);
+})();
+</script>
+</body>
+</html>
